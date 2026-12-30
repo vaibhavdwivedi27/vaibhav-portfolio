@@ -21,7 +21,7 @@ First time running tests: `npx playwright install chromium`.
 > **Do not run `npm run build` while `npm run dev` is running.** They share the `.next` folder and corrupt each other. Stop dev first.
 
 ## Routes
-`/` · `/about` · `/projects` · `/projects/[slug]` · `/projects/[slug]/demo` (placeholder "coming soon") · `/blog` · `/blog/[slug]` · `/blog/rss.xml` · `/now` · `/contact` · `/api/contact` · `/sitemap.xml` · `/robots.txt` · generated Open Graph / Twitter images.
+`/` · `/about` · `/projects` · `/projects/[slug]` · `/projects/[slug]/demo` (placeholder "coming soon") · `/blogs` · `/blogs/[slug]` · `/blogs/rss.xml` · `/now` · `/contact` · `/api/contact` · `/sitemap.xml` · `/robots.txt` · generated Open Graph / Twitter images.
 
 `/resume` has no page. It redirects to the PDF.
 
@@ -53,7 +53,7 @@ draft: false
 Body, `inline code`, tables, fenced code blocks.
 ```
 - `draft: true` shows the post in dev only, never in production.
-- With no published posts, `/blog` shows "Coming soon" with the topics in `lib/mdx/posts.ts` (`plannedTopics`), is `noindex`, and stays out of the sitemap.
+- With no published posts, `/blogs` shows "Coming soon" with the topics in `lib/mdx/posts.ts` (`plannedTopics`), is `noindex`, and stays out of the sitemap.
 - The Blogs nav link, RSS link and sitemap entry follow the posts automatically. Search appears at 6 or more posts.
 - The build fails on a post with a missing title or invalid date.
 

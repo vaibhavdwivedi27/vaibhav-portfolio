@@ -15,7 +15,11 @@ const csp = [
 const nextConfig: NextConfig = {
   // /resume has no page; send old links to the PDF (keep in sync with site.resumePdf).
   async redirects() {
-    return [{ source: "/resume", destination: "/resume/vaibhav-dwivedi-resume.pdf", permanent: false }];
+    return [
+      { source: "/resume", destination: "/resume/vaibhav-dwivedi-resume.pdf", permanent: false },
+      { source: "/blog", destination: "/blogs", permanent: true },
+      { source: "/blog/:path*", destination: "/blogs/:path*", permanent: true },
+    ];
   },
   async headers() {
     return [

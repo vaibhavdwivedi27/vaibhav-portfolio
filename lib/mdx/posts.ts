@@ -48,7 +48,7 @@ export function getToc(content: string) {
   }));
 }
 
-// Ideas, not published. Shown on /blog as "coming soon".
+// Ideas, not published. Shown on /blogs as "coming soon".
 export const plannedTopics = [
   "Understanding Java HashMap Internals",
   "Java Multithreading: Understanding Threads and Concurrency",

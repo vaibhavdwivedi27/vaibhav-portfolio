@@ -1,7 +1,7 @@
 import { test, expect } from "@playwright/test";
 import AxeBuilder from "@axe-core/playwright";
 
-const routes = ["/", "/projects", "/projects/urlbit", "/blog", "/about", "/now", "/contact"];
+const routes = ["/", "/projects", "/projects/urlbit", "/blogs", "/about", "/now", "/contact"];
 const viewports = [{ name: "mobile", width: 375, height: 800 }, { name: "desktop", width: 1280, height: 800 }];
 
 for (const vp of viewports) {

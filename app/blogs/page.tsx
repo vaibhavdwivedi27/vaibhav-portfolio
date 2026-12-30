@@ -6,7 +6,7 @@ import { getPosts, plannedTopics } from "@/lib/mdx/posts";
 export function generateMetadata(): Metadata {
   const empty = getPosts().length === 0;
   // Keep the placeholder state out of search results until the first post exists.
-  return { title: "Blogs", alternates: { canonical: "/blog" }, ...(empty && { robots: { index: false, follow: true } }) };
+  return { title: "Blogs", alternates: { canonical: "/blogs" }, ...(empty && { robots: { index: false, follow: true } }) };
 }
 
 export default function Blogs() {
@@ -16,7 +16,7 @@ export default function Blogs() {
       {posts.length > 0 ? (
         <>
           <BlogList posts={posts} />
-          <p className="mt-8 text-sm"><a href="/blog/rss.xml" className="link">RSS</a></p>
+          <p className="mt-8 text-sm"><a href="/blogs/rss.xml" className="link">RSS</a></p>
         </>
       ) : (
         <section>

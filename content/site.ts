@@ -27,7 +27,7 @@ export const nav = [
   { href: "/projects", label: "Projects" },
   { href: "/contact", label: "Contact" },
 ];
-export const blogNav = { href: "/blog", label: "Blogs" };
+export const blogNav = { href: "/blogs", label: "Blogs" };
 
 export function socialLinks() {
   const s = site.social;

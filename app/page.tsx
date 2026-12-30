@@ -75,7 +75,7 @@ export default function Home() {
             <ul className="list-disc pl-5 mt-2 space-y-1 text-muted">{plannedTopics.slice(0, 3).map((t) => <li key={t}>{t}</li>)}</ul>
           </>
         )}
-        <p className="mt-6"><Link href="/blog" className="link tap">{posts.length ? "All posts →" : "Blogs →"}</Link></p>
+        <p className="mt-6"><Link href="/blogs" className="link tap">{posts.length ? "All posts →" : "Blogs →"}</Link></p>
       </Section>
       <Section num="04" title="About">
         <p>{aboutPreview}</p>

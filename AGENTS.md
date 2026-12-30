@@ -22,7 +22,7 @@ Minimal, text-first personal site for Vaibhav Dwivedi (backend + GenAI engineer)
 
 ### Layout
 - `app/` routes, `components/{blog,layout,navigation,projects,shared,theme}/`, `content/` (all copy), `lib/{github,mdx,seo,utils}/`, `tests/` (Playwright), `public/` (photo, resume PDF).
-- Blog route is `/blog` (nav label "Blogs"). `/resume` has no page; it redirects to the PDF in `next.config.ts`.
+- Blog route is `/blogs` (nav label "Blogs"; `/blog` redirects to `/blogs`). `/resume` has no page; it redirects to the PDF in `next.config.ts`.
 
 ### Rules
 - **Content lives in `content/`.** Edit copy there, not in components. The interests list has one source, `personal` in `content/about/index.ts`.
