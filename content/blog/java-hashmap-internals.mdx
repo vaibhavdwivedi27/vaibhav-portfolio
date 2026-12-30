@@ -1,0 +1,28 @@
+---
+title: Understanding Java HashMap Internals
+description: How HashMap stores entries, resolves collisions and resizes.
+date: 2026-12-30
+draft: true
+---
+
+Draft. A `HashMap` is an array of buckets. The key's `hashCode()` is spread and masked to pick a bucket index.
+
+## Buckets and collisions
+
+Entries that land in the same bucket form a linked list. Since Java 8, a long chain (8+ entries, table size 64+) is converted to a balanced tree.
+
+| Case | Lookup cost |
+| --- | --- |
+| No collision | O(1) |
+| Linked list | O(n) in chain length |
+| Tree bin | O(log n) |
+
+## Resizing
+
+When size exceeds `capacity * loadFactor` (default 0.75), the table doubles.
+
+```java
+Map<String, Integer> m = new HashMap<>();
+m.put("a", 1);
+System.out.println(m.get("a"));
+```
