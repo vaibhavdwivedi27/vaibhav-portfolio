@@ -43,14 +43,16 @@ export default function Home() {
           <MapPin className="h-3.5 w-3.5" aria-hidden />{site.location}
         </p>
         <div className="flex flex-wrap items-center gap-2.5 mt-6 text-sm">
+          <Link href="/projects" className="inline-flex items-center justify-center h-[42px] px-4 rounded border border-fg bg-fg text-bg font-medium hover:opacity-90 transition-opacity">View projects</Link>
           <a href={site.resumePdf} target="_blank" rel="noopener noreferrer" aria-label="Resume (PDF, opens in a new tab)" className={`${btn} px-4`}>Resume</a>
-          <Link href="/projects" className={`${btn} px-4`}>View projects</Link>
+          <Link href="/contact" className={`${btn} px-4`}>Get in touch</Link>
+        </div>
+        <div className="flex flex-wrap items-center gap-x-5 gap-y-1 mt-3 text-sm text-muted">
           {socialLinks().filter((l) => l.label !== "Email").map((l) => (
-            <a key={l.label} href={l.href} aria-label={l.label} rel="noopener noreferrer" className={`${btn} w-[42px] sm:w-auto sm:px-4`}>
-              <SocialIcon name={l.label} /><span className="hidden sm:inline">{l.label}</span>
+            <a key={l.label} href={l.href} rel="noopener noreferrer" className="inline-flex items-center gap-1.5 py-2 hover:text-fg transition-colors">
+              <SocialIcon name={l.label} />{l.label}
             </a>
           ))}
-          <Link href="/contact" className={`${btn} px-4`}>Get in touch</Link>
         </div>
       </section>
 

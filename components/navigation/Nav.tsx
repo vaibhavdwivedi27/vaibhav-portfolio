@@ -33,7 +33,10 @@ export default function Nav({ items }: { items: Item[] }) {
 
   const link = (href: string) => {
     const active = path === href || path.startsWith(href + "/");
-    return { "aria-current": active ? ("page" as const) : undefined, className: `block py-2.5 sm:py-2 transition-colors hover:text-fg ${active ? "text-fg" : ""}` };
+    return {
+      "aria-current": active ? ("page" as const) : undefined,
+      className: `block py-2.5 sm:py-2 transition-colors hover:text-fg ${active ? "text-fg font-medium underline decoration-accent decoration-2 underline-offset-[6px]" : ""}`,
+    };
   };
   return (
     <>

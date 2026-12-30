@@ -36,12 +36,12 @@ export default function ContactForm() {
     } catch { setState("err"); setMsg("Network error. Please try again."); }
   }
 
-  const f = "w-full bg-transparent border border-line rounded px-3 py-2 outline-none focus:border-accent transition-colors aria-[invalid=true]:border-red-600";
+  const f = "w-full bg-transparent border border-line rounded px-3 py-2 outline-none focus:border-accent transition-colors aria-[invalid=true]:border-error";
   const field = (id: keyof Errors, label: string, el: React.ReactNode) => (
     <div>
       <label htmlFor={id} className="text-sm text-muted">{label}</label>
       {el}
-      {errors[id] && <p id={`${id}-err`} className="text-sm text-red-600 mt-1">{errors[id]}</p>}
+      {errors[id] && <p id={`${id}-err`} className="text-sm text-error mt-1">{errors[id]}</p>}
     </div>
   );
   const a11y = (id: keyof Errors) => ({ id, name: id, className: f, "aria-invalid": !!errors[id], "aria-describedby": errors[id] ? `${id}-err` : undefined });
@@ -54,7 +54,7 @@ export default function ContactForm() {
       {/* honeypot: hidden from humans */}
       <input name="website" tabIndex={-1} autoComplete="off" aria-hidden className="hidden" />
       <button disabled={state === "sending"} className="border border-line rounded px-4 py-2 text-sm hover:border-accent hover:text-accent transition-colors disabled:opacity-50">{state === "sending" ? "Sending…" : "Send"}</button>
-      <p role="status" className="text-sm">{state === "ok" && "Thanks, message sent."}{state === "err" && <span className="text-red-600">{msg}</span>}</p>
+      <p role="status" className="text-sm">{state === "ok" && "Thanks, message sent."}{state === "err" && <span className="text-error">{msg}</span>}</p>
     </form>
   );
 }

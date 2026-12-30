@@ -34,12 +34,20 @@ export default async function ProjectPage({ params }: PageProps<"/projects/[slug
       <h1 className="text-3xl sm:text-4xl font-semibold tracking-tight mt-4">{p.title}</h1>
       <p className="text-muted mt-2">{p.category}{p.year ? ` · ${p.year}` : ""}</p>
       {(p.github || p.demo) && (
-        <p className="mt-5 flex flex-wrap gap-3 text-sm">
-          {p.github && <a href={p.github} rel="noopener noreferrer" className="inline-flex items-center gap-2 border border-line rounded px-3 py-2 hover:border-accent hover:text-accent transition-colors"><SocialIcon name="GitHub" />GitHub</a>}
+        <div className="mt-5 flex flex-wrap items-center gap-4 text-sm">
+          {p.github && (
+            <a href={p.github} rel="noopener noreferrer" className="inline-flex items-center gap-2 bg-fg text-bg border border-fg rounded px-4 py-2 font-medium hover:opacity-90 transition-opacity">
+              <SocialIcon name="GitHub" />GitHub
+            </a>
+          )}
           {p.demo && (p.demo.startsWith("/")
-            ? <Link href={p.demo} className="inline-flex items-center gap-2 border border-line rounded px-3 py-2 hover:border-accent hover:text-accent transition-colors"><ArrowUpRight className="h-4 w-4" aria-hidden />Live demo</Link>
-            : <a href={p.demo} rel="noopener noreferrer" className="inline-flex items-center gap-2 border border-line rounded px-3 py-2 hover:border-accent hover:text-accent transition-colors"><ArrowUpRight className="h-4 w-4" aria-hidden />Live demo</a>)}
-        </p>
+            ? <span className="text-muted">Live demo (coming soon)</span>
+            : (
+              <a href={p.demo} rel="noopener noreferrer" className="inline-flex items-center gap-2 border border-line rounded px-4 py-2 hover:border-fg transition-colors">
+                <ArrowUpRight className="h-4 w-4" aria-hidden />Live demo
+              </a>
+            ))}
+        </div>
       )}
       <section className="mt-6"><h2 className="text-xl font-semibold mb-2">Overview</h2><p>{p.summary}</p></section>
       <Sec title="Problem" items={p.problem} />
